@@ -1,0 +1,1 @@
+(function(){const q=new URLSearchParams(location.search);if(q.get('v')===''){location.replace(location.pathname+'?v=20261130')}}());
