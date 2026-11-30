@@ -1,33 +1,738 @@
+Here is the full corrected version. Replace the entire contents of `index.html` with this:
+
+```html
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#6847e8"><title>Jyair’s Snack POS</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6847e8">
+<title>Jyair’s Snack POS</title>
+
 <style>
-:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#252238;background:#f6f5fb}*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}.login-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:#f2effb}.card,.panel{background:#fff;border:1px solid #ece9f4;border-radius:16px;padding:24px;box-shadow:0 8px 28px #30205d12}.login-card{width:min(100%,420px)}h1{color:#6847e8}.field,.admin-field{display:block;margin:14px 0;font-weight:600}.field input,.admin-field input,.admin-field select{display:block;width:100%;margin-top:7px;padding:11px;border:1px solid #dedbe7;border-radius:8px}.primary{border:0;border-radius:8px;padding:11px 16px;background:#6847e8;color:white;font-weight:650}.login-submit{width:100%}.error{color:#b42318;min-height:1.2em}.muted{color:#777386}.app-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px max(20px,calc((100vw - 1100px)/2));background:white;border-bottom:1px solid #ebe8f1}.header-title{font-weight:750}.nav{display:flex;gap:8px}.nav button,.secondary{padding:9px 13px;border:0;border-radius:8px;background:#f3f0fb;color:#625e70}.page{max-width:1100px;margin:auto;padding:28px 20px}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.product{padding:20px;border:1px solid #ece9f4;border-radius:14px;background:white;text-align:left}.product strong,.product span{display:block}.product span{color:#777;margin-top:8px}.panel{margin:16px 0}.staff-row{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}.staff-row input,.staff-row select{min-width:0;width:100%;padding:8px;border:1px solid #dedbe7;border-radius:7px}.danger{border:1px solid #d92d20;color:#b42318;background:#fff;border-radius:7px;padding:8px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#282437;color:white;border-radius:9px;padding:12px 18px}@media(max-width:700px){.app-header{flex-wrap:wrap}.staff-row{grid-template-columns:1fr 1fr}.staff-row>*{min-width:0}}
+:root{
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:#252238;
+  background:#f6f5fb
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh
+}
+
+button,input,select{
+  font:inherit
+}
+
+button{
+  cursor:pointer
+}
+
+.hidden{
+  display:none!important
+}
+
+.login-screen{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  background:#f2effb
+}
+
+.card,.panel{
+  background:#fff;
+  border:1px solid #ece9f4;
+  border-radius:16px;
+  padding:24px;
+  box-shadow:0 8px 28px #30205d12
+}
+
+.login-card{
+  width:min(100%,420px)
+}
+
+h1{
+  color:#6847e8
+}
+
+.field,.admin-field{
+  display:block;
+  margin:14px 0;
+  font-weight:600
+}
+
+.field input,.admin-field input,.admin-field select{
+  display:block;
+  width:100%;
+  margin-top:7px;
+  padding:11px;
+  border:1px solid #dedbe7;
+  border-radius:8px
+}
+
+.primary{
+  border:0;
+  border-radius:8px;
+  padding:11px 16px;
+  background:#6847e8;
+  color:white;
+  font-weight:650
+}
+
+.login-submit{
+  width:100%
+}
+
+.error{
+  color:#b42318;
+  min-height:1.2em
+}
+
+.muted{
+  color:#777386
+}
+
+.app-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:14px max(20px,calc((100vw - 1100px)/2));
+  background:white;
+  border-bottom:1px solid #ebe8f1
+}
+
+.header-title{
+  font-weight:750
+}
+
+.nav{
+  display:flex;
+  gap:8px
+}
+
+.nav button,.secondary{
+  padding:9px 13px;
+  border:0;
+  border-radius:8px;
+  background:#f3f0fb;
+  color:#625e70
+}
+
+.page{
+  max-width:1100px;
+  margin:auto;
+  padding:28px 20px
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:14px
+}
+
+.product{
+  padding:20px;
+  border:1px solid #ece9f4;
+  border-radius:14px;
+  background:white;
+  text-align:left
+}
+
+.product strong,.product span{
+  display:block
+}
+
+.product span{
+  color:#777;
+  margin-top:8px
+}
+
+.panel{
+  margin:16px 0
+}
+
+.staff-row{
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr 1fr auto;
+  gap:10px;
+  align-items:center;
+  padding:12px 0;
+  border-bottom:1px solid #eee
+}
+
+.staff-row input,.staff-row select{
+  min-width:0;
+  width:100%;
+  padding:8px;
+  border:1px solid #dedbe7;
+  border-radius:7px
+}
+
+.danger{
+  border:1px solid #d92d20;
+  color:#b42318;
+  background:#fff;
+  border-radius:7px;
+  padding:8px
+}
+
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#282437;
+  color:white;
+  border-radius:9px;
+  padding:12px 18px
+}
+
+@media(max-width:700px){
+  .app-header{
+    flex-wrap:wrap
+  }
+
+  .staff-row{
+    grid-template-columns:1fr 1fr
+  }
+
+  .staff-row>*{
+    min-width:0
+  }
+}
 </style>
 </head>
+
 <body>
-<main id="loginScreen" class="login-screen"><section class="card login-card"><h1>🍩 Jyair’s Snack POS</h1><p class="muted">Sign in with your cashier ID.</p><form id="loginForm"><label class="field" for="cashierId">Cashier ID<input id="cashierId" name="cashierId" autocomplete="username" required autofocus></label><p id="loginError" class="error" role="alert"></p><button class="primary login-submit">Open Register</button></form><p class="muted">Demo admin ID: <strong>ADMIN001</strong></p></section></main>
-<div id="posScreen" class="hidden"><header class="app-header"><div class="header-title">🍩 Jyair’s Snack POS</div><nav class="nav"><button id="registerTab" class="secondary">Register</button><button id="staffTab" class="secondary hidden">Staff manager</button></nav><div><span id="cashierLabel"></span> <button id="logout" class="secondary">Log out</button></div></header>
-<main id="registerPage" class="page"><h1>Register</h1><p class="muted">Signed in as <strong id="registerName"></strong></p><section class="products" id="products"></section><section class="panel"><h2>Current sale</h2><div id="cart"></div><p>Total: <strong id="total">₱0.00</strong></p><button id="checkout" class="primary">Complete sale</button></section><section class="panel"><h2>Sales history</h2><div id="sales"></div></section></main>
-<main id="staffPage" class="page hidden"><h1>Staff manager</h1><p class="muted">Add staff and manage cashier IDs, positions, and active access.</p><section class="panel"><h2>Add staff member</h2><form id="staffForm"><label class="admin-field">Staff name<input id="staffName" maxlength="80" required></label><label class="admin-field">Cashier ID<input id="newCashierId" maxlength="40" required></label><label class="admin-field">Position<select id="staffPosition"><option value="cashier">Cashier</option><option value="manager">Manager</option><option value="admin">Admin</option></select></label><label><input id="staffActive" type="checkbox" checked> Active</label><p id="staffError" class="error" role="alert"></p><button class="primary">Add staff member</button></form></section><section class="panel"><h2>Staff</h2><div id="staffList"></div></section></main></div><div id="toast" class="toast hidden" role="status"></div>
+
+<main id="loginScreen" class="login-screen">
+  <section class="card login-card">
+    <h1>🍩 Jyair’s Snack POS</h1>
+    <p class="muted">Sign in with your cashier ID.</p>
+
+    <form id="loginForm">
+      <label class="field" for="cashierId">
+        Cashier ID
+        <input
+          id="cashierId"
+          name="cashierId"
+          autocomplete="username"
+          required
+          autofocus
+        >
+      </label>
+
+      <p id="loginError" class="error" role="alert"></p>
+
+      <button class="primary login-submit" type="submit">
+        Open Register
+      </button>
+    </form>
+
+    <p class="muted">
+      Demo admin ID: <strong>ADMIN001</strong>
+    </p>
+  </section>
+</main>
+
+<div id="posScreen" class="hidden">
+  <header class="app-header">
+    <div class="header-title">🍩 Jyair’s Snack POS</div>
+
+    <nav class="nav">
+      <button id="registerTab" class="secondary" type="button">
+        Register
+      </button>
+      <button id="staffTab" class="secondary hidden" type="button">
+        Staff manager
+      </button>
+    </nav>
+
+    <div>
+      <span id="cashierLabel"></span>
+      <button id="logout" class="secondary" type="button">
+        Log out
+      </button>
+    </div>
+  </header>
+
+  <main id="registerPage" class="page">
+    <h1>Register</h1>
+
+    <p class="muted">
+      Signed in as <strong id="registerName"></strong>
+    </p>
+
+    <section class="products" id="products"></section>
+
+    <section class="panel">
+      <h2>Current sale</h2>
+      <div id="cart"></div>
+      <p>
+        Total: <strong id="total">₱0.00</strong>
+      </p>
+      <button id="checkout" class="primary" type="button">
+        Complete sale
+      </button>
+    </section>
+
+    <section class="panel">
+      <h2>Sales history</h2>
+      <div id="sales"></div>
+    </section>
+  </main>
+
+  <main id="staffPage" class="page hidden">
+    <h1>Staff manager</h1>
+
+    <p class="muted">
+      Add staff and manage cashier IDs, positions, and active access.
+    </p>
+
+    <section class="panel">
+      <h2>Add staff member</h2>
+
+      <form id="staffForm">
+        <label class="admin-field">
+          Staff name
+          <input id="staffName" maxlength="80" required>
+        </label>
+
+        <label class="admin-field">
+          Cashier ID
+          <input id="newCashierId" maxlength="40" required>
+        </label>
+
+        <label class="admin-field">
+          Position
+          <select id="staffPosition">
+            <option value="cashier">Cashier</option>
+            <option value="manager">Manager</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
+
+        <label>
+          <input id="staffActive" type="checkbox" checked>
+          Active
+        </label>
+
+        <p id="staffError" class="error" role="alert"></p>
+
+        <button class="primary" type="submit">
+          Add staff member
+        </button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Staff</h2>
+      <div id="staffList"></div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
 <script>
 'use strict';
-const $=id=>document.getElementById(id), money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2}), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DEMO_ADMIN={name:'Demo Admin',cashierId:'ADMIN001',position:'admin',active:true};
-function read(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v===null?fallback:v}catch{return fallback}}
-let staff=read('snackpos-staff',[DEMO_ADMIN]);if(!Array.isArray(staff))staff=[DEMO_ADMIN];if(!staff.some(s=>s&&s.cashierId==='ADMIN001'))staff.unshift(DEMO_ADMIN);
-let current=null,cart=[],sales=read('snackpos-sales',[]);const menu=[{name:'JK’s Fruit Soda · 12 oz',price:29},{name:'JK’s Fruit Soda · 16 oz',price:39},{name:'Graham Balls · 1 pack',price:7},{name:'Graham Balls · 3 packs',price:20},{name:'Mini Donuts',price:30}];
-function saveStaff(){localStorage.setItem('snackpos-staff',JSON.stringify(staff))}function notify(text){$('toast').textContent=text;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2200)}
-function renderStaff(){ $('staffList').innerHTML=staff.map((s,i)=>`<div class="staff-row"><input aria-label="Staff name" data-staff-name="${i}" value="${esc(s.name)}"><input aria-label="Cashier ID" data-staff-id="${i}" value="${esc(s.cashierId)}"><select aria-label="Position" data-staff-position="${i}">${['cashier','manager','admin'].map(p=>`<option value="${p}" ${s.position===p?'selected':''}>${p}</option>`).join('')}</select><label><input type="checkbox" data-staff-active="${i}" ${s.active?'checked':''}> Active</label><button class="primary" data-save-staff="${i}">Save</button></div>`).join('')||'<p class="muted">No staff members.</p>' }
-function showRegister(){ $('registerPage').classList.remove('hidden');$('staffPage').classList.add('hidden') }function showStaff(){if(current?.position!=='admin')return;renderStaff();$('registerPage').classList.add('hidden');$('staffPage').classList.remove('hidden')}
-function render(){ $('products').innerHTML=menu.map((p,i)=>`<button class="product" data-product="${i}"><strong>${esc(p.name)}</strong><span>${money(p.price)}</span></button>`).join('');$('cart').innerHTML=cart.length?cart.map((x,i)=>`<div>${esc(x.name)} × ${x.qty} — ${money(x.price*x.qty)} <button class="danger" data-remove="${i}">Remove</button></div>`).join(''):'<p class="muted">No items yet.</p>';const total=cart.reduce((a,x)=>a+x.price*x.qty,0);$('total').textContent=money(total);$('sales').innerHTML=sales.slice(0,20).map(s=>`<p>${esc(s.time)} · ${esc(s.cashier)} · ${money(s.total)} · ${esc(s.items)}</p>`).join('')||'<p class="muted">No completed sales yet.</p>'}
-function enter(member){current=member;sessionStorage.setItem('snackpos-current-id',member.cashierId);$('loginScreen').classList.add('hidden');$('posScreen').classList.remove('hidden');$('cashierLabel').textContent=`${member.name} (${member.cashierId})`;$('registerName').textContent=`${member.name} · ${member.position}`;$('staffTab').classList.toggle('hidden',member.position!=='admin');showRegister();render()}
-$('loginForm').addEventListener('submit',e=>{e.preventDefault();const id=$('cashierId').value.trim().toLowerCase(),member=staff.find(s=>s&&s.active===true&&String(s.cashierId).trim().toLowerCase()===id);if(!member){$('loginError').textContent='ID not found or staff account is inactive.';return}$('loginError').textContent='';enter(member)});
-$('staffForm').addEventListener('submit',e=>{e.preventDefault();if(current?.position!=='admin')return;const name=$('staffName').value.trim(),cashierId=$('newCashierId').value.trim(),position=$('staffPosition').value,active=$('staffActive').checked;if(!name||!cashierId)return;if(staff.some(s=>String(s.cashierId).toLowerCase()===cashierId.toLowerCase())){$('staffError').textContent='That cashier ID is already in use.';return}staff.push({name,cashierId,position,active});saveStaff();$('staffForm').reset();$('staffActive').checked=true;$('staffError').textContent='';renderStaff();notify('Staff member added')});
-$('staffList').addEventListener('click',e=>{const i=Number(e.target.dataset.saveStaff);if(!Number.isInteger(i)||current?.position!=='admin')return;const name=document.querySelector(`[data-staff-name="${i}"]`).value.trim(),cashierId=document.querySelector(`[data-staff-id="${i}"]`).value.trim(),position=document.querySelector(`[data-staff-position="${i}"]`).value,active=document.querySelector(`[data-staff-active="${i}"]`).checked;if(!name||!cashierId)return notify('Name and cashier ID are required');if(staff.some((s,j)=>j!==i&&String(s.cashierId).toLowerCase()===cashierId.toLowerCase()))return notify('That cashier ID is already in use');staff[i]={...staff[i],name,cashierId,position,active};saveStaff();renderStaff();notify('Staff details saved')});
-$('products').addEventListener('click',e=>{const b=e.target.closest('[data-product]');if(!b)return;const p=menu[Number(b.dataset.product)],line=cart.find(x=>x.name===p.name);line?line.qty++:cart.push({...p,qty:1});render()});$('cart').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;cart.splice(Number(b.dataset.remove),1);render()});$('checkout').onclick=()=>{if(!cart.length)return;const total=cart.reduce((a,x)=>a+x.price*x.qty,0),cash=Number(prompt(`Total ${money(total)}. Cash received:`));if(!Number.isFinite(cash)||cash<total)return notify('Enter a valid payment amount');sales.unshift({time:new Date().toLocaleString(),cashier:current.name,total,items:cart.map(x=>`${x.qty}× ${x.name}`).join(', ')});localStorage.setItem('snackpos-sales',JSON.stringify(sales));notify(`Sale complete · change ${money(cash-total)}`);cart=[];render()};
-$('registerTab').onclick=showRegister;$('staffTab').onclick=showStaff;$('logout').onclick=()=>{current=null;cart=[];sessionStorage.removeItem('snackpos-current-id');$('posScreen').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('cashierId').value='';$('cashierId').focus()};
-// Session restoration still checks the current staff record and its active status.
-const remembered=sessionStorage.getItem('snackpos-current-id'),saved=staff.find(s=>s&&s.active&&s.cashierId===remembered);if(saved)enter(saved);else sessionStorage.removeItem('snackpos-current-id');
-</script></body></html>
+
+const $=id=>document.getElementById(id);
+
+const money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+});
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+}[c]));
+
+const DEMO_ADMIN={
+  name:'Demo Admin',
+  cashierId:'ADMIN001',
+  position:'admin',
+  active:true
+};
+
+function read(key,fallback){
+  try{
+    const v=JSON.parse(localStorage.getItem(key));
+    return v===null?fallback:v;
+  }catch{
+    return fallback;
+  }
+}
+
+let staff=read('snackpos-staff',[DEMO_ADMIN]);
+
+if(!Array.isArray(staff)){
+  staff=[DEMO_ADMIN];
+}
+
+if(!staff.some(s=>s&&s.cashierId==='ADMIN001')){
+  staff.unshift(DEMO_ADMIN);
+}
+
+let current=null;
+let cart=[];
+let sales=read('snackpos-sales',[]);
+
+const menu=[
+  {name:'JK’s Fruit Soda · 12 oz',price:29},
+  {name:'JK’s Fruit Soda · 16 oz',price:39},
+  {name:'Graham Balls · 1 pack',price:7},
+  {name:'Graham Balls · 3 packs',price:20},
+  {name:'Mini Donuts',price:30}
+];
+
+function saveStaff(){
+  localStorage.setItem('snackpos-staff',JSON.stringify(staff));
+}
+
+function notify(text){
+  $('toast').textContent=text;
+  $('toast').classList.remove('hidden');
+
+  setTimeout(()=>{
+    $('toast').classList.add('hidden');
+  },2200);
+}
+
+function renderStaff(){
+  $('staffList').innerHTML=staff.map((s,i)=>`
+    <div class="staff-row">
+      <input
+        aria-label="Staff name"
+        data-staff-name="${i}"
+        value="${esc(s.name)}"
+      >
+
+      <input
+        aria-label="Cashier ID"
+        data-staff-id="${i}"
+        value="${esc(s.cashierId)}"
+      >
+
+      <select
+        aria-label="Position"
+        data-staff-position="${i}"
+      >
+        ${['cashier','manager','admin'].map(p=>`
+          <option value="${p}" ${s.position===p?'selected':''}>
+            ${p}
+          </option>
+        `.replace(/^\s+/, '').trim()).join('')}
+      </select>
+
+      <label>
+        <input
+          type="checkbox"
+          data-staff-active="${i}"
+          ${s.active?'checked':''}
+        >
+        Active
+      </label>
+
+      <button
+        class="primary"
+        data-save-staff="${i}"
+        type="button"
+      >
+        Save
+      </button>
+    </div>
+  `.replace(/^\s+/gm,'')).join('')||
+  '<p class="muted">No staff members.</p>';
+}
+
+function showRegister(){
+  $('registerPage').classList.remove('hidden');
+  $('staffPage').classList.add('hidden');
+}
+
+function showStaff(){
+  if(current?.position!=='admin')return;
+
+  renderStaff();
+  $('registerPage').classList.add('hidden');
+  $('staffPage').classList.remove('hidden');
+}
+
+function render(){
+  $('products').innerHTML=menu.map((p,i)=>`
+    <button class="product" data-product="${i}" type="button">
+      <strong>${esc(p.name)}</strong>
+      <span>${money(p.price)}</span>
+    </button>
+  `.replace(/^\s+/gm,'')).join('');
+
+  $('cart').innerHTML=cart.length?
+    cart.map((x,i)=>`
+      <div>
+        ${esc(x.name)} × ${x.qty}
+        — ${money(x.price*x.qty)}
+        <button
+          class="danger"
+          data-remove="${i}"
+          type="button"
+        >
+          Remove
+        </button>
+      </div>
+    `.replace(/^\s+/gm,'')).join(''):
+    '<p class="muted">No items yet.</p>';
+
+  const total=cart.reduce((a,x)=>a+x.price*x.qty,0);
+
+  $('total').textContent=money(total);
+
+  $('sales').innerHTML=sales.slice(0,20).map(s=>`
+    <p>
+      ${esc(s.time)} · ${esc(s.cashier)}
+      · ${money(s.total)} · ${esc(s.items)}
+    </p>
+  `.replace(/^\s+/gm,'')).join('')||
+  '<p class="muted">No completed sales yet.</p>';
+}
+
+function enter(member){
+  current=member;
+
+  // The active login is intentionally kept only for this browser session.
+  sessionStorage.setItem(
+    'snackpos-current-id',
+    member.cashierId
+  );
+
+  $('loginScreen').classList.add('hidden');
+  $('posScreen').classList.remove('hidden');
+
+  $('cashierLabel').textContent=
+    `${member.name} (${member.cashierId})`;
+
+  $('registerName').textContent=
+    `${member.name} · ${member.position}`;
+
+  $('staffTab').classList.toggle(
+    'hidden',
+    member.position!=='admin'
+  );
+
+  showRegister();
+  render();
+}
+
+$('loginForm').addEventListener('submit',e=>{
+  e.preventDefault();
+
+  const id=$('cashierId').value.trim().toLowerCase();
+
+  const member=staff.find(s=>
+    s &&
+    s.active===true &&
+    String(s.cashierId).trim().toLowerCase()===id
+  );
+
+  if(!member){
+    $('loginError').textContent=
+      'ID not found or staff account is inactive.';
+    return;
+  }
+
+  $('loginError').textContent='';
+  enter(member);
+});
+
+$('staffForm').addEventListener('submit',e=>{
+  e.preventDefault();
+
+  if(current?.position!=='admin')return;
+
+  const name=$('staffName').value.trim();
+  const cashierId=$('newCashierId').value.trim();
+  const position=$('staffPosition').value;
+  const active=$('staffActive').checked;
+
+  if(!name||!cashierId)return;
+
+  if(staff.some(s =>
+    String(s.cashierId).toLowerCase()===cashierId.toLowerCase()
+  )){
+    $('staffError').textContent=
+      'That cashier ID is already in use.';
+    return;
+  }
+
+  staff.push({
+    name,
+    cashierId,
+    position,
+    active
+  });
+
+  saveStaff();
+  $('staffForm').reset();
+  $('staffActive').checked=true;
+  $('staffError').textContent='';
+  renderStaff();
+  notify('Staff member added');
+});
+
+$('staffList').addEventListener('click',e=>{
+  const i=Number(e.target.dataset.saveStaff);
+
+  if(!Number.isInteger(i)||
+     current?.position!=='admin')return;
+
+  const name=document.querySelector(
+    `[data-staff-name="${i}"]`
+  ).value.trim();
+
+  const cashierId=document.querySelector(
+    `[data-staff-id="${i}"]`
+  ).value.trim();
+
+  const position=document.querySelector(
+    `[data-staff-position="${i}"]`
+  ).value;
+
+  const active=document.querySelector(
+    `[data-staff-active="${i}"]`
+  ).checked;
+
+  if(!name||!cashierId){
+    return notify('Name and cashier ID are required');
+  }
+
+  if(staff.some((s,j)=>
+    j!==i &&
+    String(s.cashierId).toLowerCase()===
+    cashierId.toLowerCase()
+  )){
+    return notify('That cashier ID is already in use');
+  }
+
+  staff[i]={
+    ...staff[i],
+    name,
+    cashierId,
+    position,
+    active
+  };
+
+  saveStaff();
+  renderStaff();
+  notify('Staff details saved');
+});
+
+$('products').addEventListener('click',e=>{
+  const b=e.target.closest('[data-product]');
+  if(!b)return;
+
+  const p=menu[Number(b.dataset.product)];
+  const line=cart.find(x=>x.name===p.name);
+
+  line?line.qty++:
+  cart.push({...p,qty:1});
+
+  render();
+});
+
+$('cart').addEventListener('click',e=>{
+  const b=e.target.closest('[data-remove]');
+  if(!b)return;
+
+  cart.splice(
+    Number(b.dataset.remove),
+    1
+  );
+
+  render();
+});
+
+$('checkout').onclick=()=>{
+  if(!cart.length)return;
+
+  const total=cart.reduce(
+    (a,x)=>a+x.price*x.qty,
+    0
+  );
+
+  const cash=Number(prompt(
+    `Total ${money(total)}. Cash received:`
+  ));
+
+  if(!Number.isFinite(cash)||cash<total){
+    return notify('Enter a valid payment amount');
+  }
+
+  sales.unshift({
+    time:new Date().toLocaleString(),
+    cashier:current.name,
+    total,
+    items:cart.map(x =>
+      `${x.qty}× ${x.name}`
+    ).join(', ')
+  });
+
+  localStorage.setItem(
+    'snackpos-sales',
+    JSON.stringify(sales)
+  );
+
+  notify(
+    `Sale complete · change ${money(cash-total)}`
+  );
+
+  cart=[];
+  render();
+};
+
+$('registerTab').onclick=showRegister;
+$('staffTab').onclick=showStaff;
+
+$('logout').onclick=()=>{
+  current=null;
+  cart=[];
+
+  sessionStorage.removeItem(
+    'snackpos-current-id'
+  );
+
+  $('posScreen').classList.add('hidden');
+  $('loginScreen').classList.remove('hidden');
+
+  $('cashierId').value='';
+  $('loginError').textContent='';
+  $('cashierId').focus();
+};
+
+/*
+  Start every page load at the login screen.
+  This intentionally does not restore the previous cashier.
+*/
+sessionStorage.removeItem('snackpos-current-id');
+current=null;
+cart=[];
+
+$('loginScreen').classList.remove('hidden');
+$('posScreen').classList.add('hidden');
+$('cashierId').value='';
+$('cashierId').focus();
+
+render();
+</script>
+
+</body>
+</html>
+```
