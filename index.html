@@ -7,19 +7,23 @@
   <title>Jyair’s Snack POS</title>
 </head>
 <body>
-  <p id="restoreStatus" style="font:16px system-ui;padding:24px">Restoring the full POS…</p>
+  <p id="restoreStatus" style="font:16px system-ui;padding:24px">Loading the POS…</p>
   <script>
     (async function () {
       const source = 'https://raw.githubusercontent.com/jyairpos/snack/1f847331b77b7dd33b274d313cfd41df941f6324/index.html';
       try {
         const response = await fetch(source, { cache: 'no-store' });
-        if (!response.ok) throw new Error('Could not download the saved POS version (' + response.status + ').');
-        const html = await response.text();
+        if (!response.ok) throw new Error('Could not load the POS (' + response.status + ').');
+        let html = await response.text();
+        const oldSettings = "let settings=read('snackpos-settings',defaultSettings);settings.prices={...defaultSettings.prices,...(settings.prices||{})};settings.available={...defaultSettings.available,...(settings.available||{}),graham:true};";
+        const safeSettings = "let settings=read('snackpos-settings',defaultSettings);if(!settings||typeof settings!=='object'||Array.isArray(settings))settings={};settings.prices={...defaultSettings.prices,...(settings.prices||{})};settings.available={...defaultSettings.available,...(settings.available||{}),graham:true};";
+        if (!html.includes(oldSettings)) throw new Error('The saved POS source did not match; no changes were applied.');
+        html = html.replace(oldSettings, safeSettings);
         document.open();
         document.write(html);
         document.close();
       } catch (error) {
-        document.getElementById('restoreStatus').textContent = 'Could not restore the full POS automatically. Please reload this page, or contact support. Details: ' + error.message;
+        document.getElementById('restoreStatus').textContent = 'Could not load the POS: ' + error.message;
       }
     })();
   </script>
